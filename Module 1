@@ -1,0 +1,139 @@
+Junior Security Analyst Intro
+- Daily Duties
+	- Monitor and investigate various security alerts
+	- Participate in SOC brainstorms and workshops
+	- Cooperate with other teams to keep your company safe
+	- Constantly learn and discover new attacks defenses
+
+**Lessons and challenges you'll learn**
+- Detect and prevent a data stealer infection on a coworker's laptop
+- Analyze and stop a phishing campaign targeting the finance team
+- Participate in a bigger incident, such as a full-scale ransomware attack
+- Team up with your teammates to build detection rules and automations
+- Go beyond cyber and understand how companies operate from the inside 
+
+---
+# SOC Role in Blue Team
+
+**Security Departments**
+- Red Team: Offensive security experts, pentesters, or ethical hackers who look for security issues
+- GRC Team: Specialists managing policies and ensuring compliance with regulations like PCI DSS
+- Blue Team: Defensive security experts like SOC analysts, engineers, or incident responders 
+
+**SOC Team: First Line of Defense**
+- L1 Analysts: Junior members who triage alerts and pass complex cases to L2
+- L2 Analysts: Experienced members who investigate more advanced attacks
+- Engineers: Experts in configuring security tools like EDR or SIEM
+- Manager: A person who manages the whole SOC team
+
+**Cyber Incident Response Team (CIRT): Cyber Firefighters**
+- JPCERT: Japan's CERT handling nation-wide breaches
+- Mandiant: A Private team responding to global cyber incidents
+- AWS CIRT: Investigates security incidents of AWS customers
+
+**Specialize Defensive Roles**
+- Large companies , tech focused startups, and government agencies often require narrow and specialized Blue Team roles - exciting and highly valuable, but requiring deep topic knowledge and broad experience in broader fields like SOC or IT. 
+	- Digital Forensics Analyst: Uncover hidden threats in disk and memory
+	- Threat intelligence Analyst: Gather data about emerging threat groups
+	- AppSec Engineer: Maintain a secure software development lifecycle
+	- AI Researcher: Study AI threats and how to defend against them
+
+---
+# Humans as Attack Vectors
+
+**Why Humans Are Targeted**
+- Humans are targeted because of the access they can provide , like websites, mailboxes, or databases. Some threat actors hunt for a specific access while others are not so selective and just breach as many accounts as they can and decide how to use them later. 
+
+*Social engineering works by exploiting human psychology rather than technical flaws.* 
+
+**Deepfakes**
+- Rise of AI has become very effective in impersonating family members, colleagues, or corporate partners. 
+
+**Impersonation**
+- Attackers are successful in pretending to be someone else. Many recent ransomware attacks started with a simple phone call from attackers impersonating a corporate IT department and asking victims to take over their accounts for a quick "system repair".
+
+
+| **Mitigation**               | **Description**                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Anti-phishing solution       | SOC routine becomes easier with a tool that blocks phishing emails before the users even notice       |
+| Antivirus / EDR solution     | A reliable antivirus on all corporate hosts is a great measure to prevent humans from running malware |
+| "Trust but verify" principle | Instruct your employees how to detect deepfakes and verify suspicious reuqests from "CEO" or "IT"     |
+| Security awareness training  | Teach your employees how to detect phishing and reinforce training through phishing simulations       |
+
+---
+# Systems as Attack Vectors
+
+**Definition of System**
+- Where do you store your cards and emails stored? On a system, a physical server, a lab machine, or a cloud platform like Microsoft 365. 
+
+**Supply Chain**
+- Every app depends on thousands of libraries. If threat actors manage to breach one of the apps or libraries and push an update to all its users, all of them will be compromised. This is a supply chain attack. 
+
+**Responding to Vulnerabilities**
+- An answer to a CVE is always a patch, an update supplied by the software vendor. Even for zero days, you'd have to wait for a patch, vigilantly monitor for exploitation traces, and try to survive the stressful period. 
+
+**Misconfigurations**
+- A misconfiguration isn't a bug in the software but a mistake in how the system was set up, often by the IT team. The errors happen frequently. 
+
+**Responding to Misconfigurations**
+- Misconfigurations do not require a software update, just a better setup. You might also be responsible for a more proactive response, for example:
+	- Penetration testing: Hire ethical hackers who simulate an attack and report on discovered security flaws
+	- Vulnerability Scans: Periodically run tools that can detect default passwords or outdated software
+	- Configuration Audits: Manually review the systems to match best practices like CIS benchmarks. 
+---
+# Networking Concepts
+
+**OSI Model** 
+1. Physical Layer
+2. Data Link Layer
+3. Network Layer
+4. Transport Layer
+5. Session Layer
+6. Presentation Layer
+7. Application Layer
+
+
+| **Layer Number** | **Layer Name**     | **Main Function**                                     | **Example Protocols and Standards**       |
+| ---------------- | ------------------ | ----------------------------------------------------- | ----------------------------------------- |
+| Layer 7          | Application Layer  | Providing services and interfaces to applications     | HTTP, FTP, DNS, POP3,, SMTP, IMAP         |
+| Layer 6          | Presentation Layer | Data encoding, encryption, and compression            | Unicode, MIME, JPEG, PNG, MPEG            |
+| Layer 5          | Session Layer      | Establishing, maintaining, and synchronizing sessions | NFS, RPC                                  |
+| Layer 4          | Transport Layer    | End-to-end communication and data segmentation        | UDP, TCP                                  |
+| Layer 3          | Network Layer      | Logical addressing and routing between networks       | IP, ICMP, IPSec                           |
+| Layer 2          | Data Link Layer    | Reliable data transfer between adjacent nodes         | Ethernet (802.3), WiFi (802.11)           |
+| Layer 1          | Physical Layer     | Physical data transmission media                      | Electrical, optical, and wireless signals |
+
+**TCP/IP Model**
+- Transmission Control Protocol/Internet Protocol was developed in the 1970s by the DoD. 
+	- This model allows a net work to continue to function as parts of it are out of service, for instance, due to a military attack. 
+		- Application Layer: The OSI model application, presentation and session layers, i.e., layers 5,6,7 and 7, are grouped into the application layer in the TCP/IP model.
+		- Transport Layer: This is layer 4
+		- Internet Layer: This is layer 3. the OSI model's network layer is called the internet layer in the TCP/IP model.
+		- Link Layer. This is layer 2
+
+
+**Encapsulation**
+- Encapsulation refers to the process of every layer adding a header (and sometimes a trailer) to the received unit of data and sending the "encapsulated" unit to the layer below. 
+	- Application data: it all starts when the user inputs the data they want to send into the application. 
+	- Transport Protocol segment or datagram: The transport layer, such as TCP or UDP, adds the proper header information and creates the TCP segment (or UDP datagram).
+	- Network packet: The network layer, i.e. the internet layer, adds an IP header to the received TCP segment or UDP datagram. Then, this IP packet is sent to the layer below it, the data link layer
+	- Data link frame: The Ethernet or WiFi receives the IP packet and adds the proper header and trailer, creating a frame. 
+
+---
+# Packets & Frames
+
+**Packet**
+- A packet is a piece of data from Layer 3 (Network Layer) of the OSI model, containing information such as an IP header and payload.
+
+**Frame**
+- A frame, however is used at Layer 2 (Data Link) of the OSI model, which, encapsulates the packet and adds additional information such as MAC addresses. 
+
+
+| Header              | Description                                                                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Time to Live        | This field sets an expiry timer for the packet to not clog up your network if it never manages to reach a host or escape!                                              |
+| Checksum            | This field provides integrity checking for protocols such as TCP/IP. If any data is changed, this value will be different from what was expected and therefor corrupt. |
+| Source Address      | The IP address of the device that the packet is being sent from so that data knows where to return to.                                                                 |
+| Desintation Address | The device's IP address the packet being sent to so that data knows where to travel next.                                                                              |
+
+---
